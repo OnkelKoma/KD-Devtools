@@ -1,0 +1,13 @@
+{
+  "name": "kd_devtools-tailwind",
+  "private": true,
+  "description": "Builds web/tw.css. Run 'npm install' once, then 'npm run build' (or 'npm run watch' while you work).",
+  "scripts": {
+    "build": "tailwindcss -i ./input.css -o ../web/tw.css --minify",
+    "watch": "tailwindcss -i ./input.css -o ../web/tw.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.1.11",
+    "tailwindcss": "4.1.11"
+  }
+}

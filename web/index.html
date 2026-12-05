@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>KD-DevTools</title>
+    <link rel="stylesheet" href="tw.css">
+</head>
+<body class="select-none">
+    <!-- Overlays: always rendered, independent of the panel -->
+    <div id="overlays" class="pointer-events-none fixed inset-0">
+        <div id="hints" class="absolute left-1/2 top-4 flex -translate-x-1/2 flex-wrap justify-center gap-1.5"></div>
+        <div id="crosshair" class="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2">
+            <div class="relative h-5 w-5">
+                <span class="absolute left-1/2 top-0 h-1.5 w-px -translate-x-1/2 bg-white/90"></span>
+                <span class="absolute bottom-0 left-1/2 h-1.5 w-px -translate-x-1/2 bg-white/90"></span>
+                <span class="absolute left-0 top-1/2 h-px w-1.5 -translate-y-1/2 bg-white/90"></span>
+                <span class="absolute right-0 top-1/2 h-px w-1.5 -translate-y-1/2 bg-white/90"></span>
+                <span class="absolute left-1/2 top-1/2 h-1 w-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent"></span>
+            </div>
+        </div>
+        <div id="hud" class="absolute left-4 top-4 hidden"></div>
+        <div id="aimcard" class="absolute bottom-24 left-1/2 hidden -translate-x-1/2"></div>
+        <div id="pressed" class="absolute left-4 top-40 hidden flex-col gap-1"></div>
+        <div id="ghost" class="absolute right-4 top-4 hidden"></div>
+        <div id="toasts" class="absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2"></div>
+    </div>
+
+    <!-- Panel -->
+    <div id="panel" class="panel fixed bottom-4 top-4 right-4 hidden w-[500px] flex-col overflow-hidden rounded-2xl">
+        <header class="flex h-14 shrink-0 items-center gap-3 border-b border-line px-4">
+            <div class="grid h-8 w-8 place-items-center rounded-lg bg-accent font-mono text-[13px] font-bold text-black">KD</div>
+            <div class="leading-tight">
+                <div class="text-[13px] font-semibold tracking-wide text-fg">DevTools</div>
+                <div class="text-[10px] text-faint" id="version">v1.0.0</div>
+            </div>
+            <button data-act="palette" class="ml-auto flex h-8 w-44 items-center gap-2 whitespace-nowrap rounded-lg border border-line bg-white/[0.03] px-2.5 text-[12px] text-faint hover:border-line-2 hover:text-muted">
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                Search…
+                <span class="kbd ml-auto">Ctrl K</span>
+            </button>
+            <button data-act="settings" class="iconbtn" title="Settings">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+            </button>
+            <button data-act="close" class="iconbtn" title="Close (Esc)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+        </header>
+        <div class="flex min-h-0 flex-1">
+            <nav id="rail" class="flex w-[60px] shrink-0 flex-col items-center gap-0.5 overflow-y-auto border-r border-line py-2"></nav>
+            <main class="flex min-w-0 flex-1 flex-col">
+                <div id="tabhead" class="shrink-0 px-5 pb-2 pt-4"></div>
+                <div id="content" class="scroll min-h-0 flex-1 overflow-y-auto px-5 pb-6"></div>
+            </main>
+        </div>
+        <footer class="flex h-9 shrink-0 items-center gap-3 whitespace-nowrap border-t border-line px-4 font-mono text-[10.5px] text-faint">
+            <span data-live="xyz1">0, 0, 0</span>
+            <span class="text-white/15">|</span>
+            <span>H <span data-live="h">0</span>°</span>
+            <span class="text-white/15">|</span>
+            <span><span data-live="fps">0</span> fps</span>
+            <span class="ml-auto flex items-center gap-1.5"><span class="kbd" data-openkey>F10</span>mouse<span class="kbd">Esc</span>close</span>
+        </footer>
+    </div>
+
+    <!-- Command palette -->
+    <div id="palette" class="fixed inset-0 z-50 hidden items-start justify-center bg-black/40 pt-[14vh]">
+        <div class="panel w-[560px] overflow-hidden rounded-2xl">
+            <div class="flex items-center gap-3 border-b border-line px-4">
+                <svg class="h-4 w-4 text-faint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input id="palette-input" class="h-12 flex-1 bg-transparent text-[14px] text-fg outline-none placeholder:text-faint" placeholder="Type a tool or an action…" autocomplete="off" spellcheck="false">
+                <span class="kbd">Esc</span>
+            </div>
+            <div id="palette-list" class="scroll max-h-[50vh] overflow-y-auto p-2"></div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

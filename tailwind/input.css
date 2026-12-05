@@ -1,0 +1,103 @@
+/* Tailwind v4 for KD-DevTools. Only web/ is scanned for classes.
+   After adding classes: cd tailwind && npm run build */
+@import "tailwindcss" source(none);
+@source "../web/app.js";
+@source "../web/index.html";
+
+@theme {
+    --color-accent: #ff6a3d;
+    --color-accent-2: #ff8a63;
+    --color-bg: #0c0e11;
+    --color-surface: #13161b;
+    --color-surface-2: #191d23;
+    --color-line: rgb(255 255 255 / 0.07);
+    --color-line-2: rgb(255 255 255 / 0.14);
+    --color-fg: #eceef1;
+    --color-muted: #a3a9b3;
+    --color-faint: #6b727d;
+    --color-ok: #3ddc84;
+    --color-warn: #ffc24b;
+    --color-danger: #ff4d5e;
+    --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", "Cascadia Mono", "Consolas", ui-monospace, monospace;
+}
+
+/* Keep the page transparent: never set color-scheme on html/body in FiveM NUI */
+html, body { background: transparent; margin: 0; height: 100%; overflow: hidden; }
+body { font-family: var(--font-sans); font-size: 13px; color: var(--color-fg); -webkit-font-smoothing: antialiased; }
+
+@layer components {
+    .panel {
+        color-scheme: dark;
+        background: linear-gradient(180deg, rgb(19 22 27 / 0.96), rgb(12 14 17 / 0.96));
+        border: 1px solid var(--color-line-2);
+        box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.04);
+        backdrop-filter: blur(14px);
+    }
+    .scroll::-webkit-scrollbar { width: 8px; }
+    .scroll::-webkit-scrollbar-thumb { background: rgb(255 255 255 / 0.08); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+    .scroll::-webkit-scrollbar-thumb:hover { background-color: rgb(255 255 255 / 0.16); }
+
+    .kbd { @apply inline-flex h-[18px] items-center rounded border border-line-2 bg-white/[0.04] px-1.5 font-mono text-[10px] font-medium text-muted; }
+    .iconbtn { @apply grid h-8 w-8 place-items-center rounded-lg text-faint transition hover:bg-white/[0.06] hover:text-fg; }
+    .iconbtn svg { @apply h-4 w-4; }
+
+    .rail-btn { @apply relative grid h-11 w-11 place-items-center rounded-xl text-faint transition hover:bg-white/[0.05] hover:text-fg; }
+    .rail-btn svg { @apply h-[19px] w-[19px]; }
+    .rail-btn.active { @apply bg-accent/12 text-accent; }
+    .rail-btn.active::before { content: ""; @apply absolute -left-[9px] top-2.5 bottom-2.5 w-[3px] rounded-r bg-accent; }
+    .rail-btn .dot { @apply absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-ok ring-2 ring-bg; }
+
+    .sec { @apply mt-5 first:mt-1; }
+    .sec-title { @apply mb-2 flex items-center gap-2 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-faint; }
+    .card { @apply rounded-xl border border-line bg-white/[0.025] p-3; }
+
+    .btn { @apply inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-line bg-white/[0.04] px-3 text-[12px] font-medium text-fg transition hover:border-line-2 hover:bg-white/[0.08] active:scale-[0.98]; }
+    .btn svg { @apply h-3.5 w-3.5; }
+    .btn-primary { @apply border-accent/60 bg-accent text-black hover:border-accent hover:bg-accent-2; }
+    .btn-ghost { @apply border-transparent bg-transparent text-muted hover:bg-white/[0.06] hover:text-fg; }
+    .btn-danger { @apply border-danger/30 bg-danger/10 text-danger hover:border-danger/60 hover:bg-danger/20; }
+    .btn-sm { @apply h-6 rounded-md px-2 text-[11px]; }
+    .btn-xs { @apply h-5 rounded px-1.5 text-[10.5px]; }
+    .btn.on { @apply border-accent/50 bg-accent/15 text-accent; }
+
+    .input { @apply h-8 w-full rounded-lg border border-line bg-black/30 px-2.5 text-[12.5px] text-fg outline-none transition placeholder:text-faint focus:border-accent/60 focus:bg-black/40; }
+    .input.mono, .mono { font-family: var(--font-mono); }
+    textarea.input { @apply h-auto py-2 leading-relaxed; resize: none; }
+    select.input { @apply pr-7; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%236b727d' stroke-width='1.6'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; }
+    select.input option { background: #13161b; }
+    .label { @apply mb-1 block text-[11px] font-medium text-muted; }
+
+    .seg { @apply inline-flex rounded-lg border border-line bg-black/25 p-0.5; }
+    .seg button { @apply h-7 rounded-md px-3 text-[11.5px] font-medium text-muted transition hover:text-fg; }
+    .seg button.on { @apply bg-white/[0.09] text-fg shadow-sm; }
+
+    .tgl { @apply flex cursor-pointer items-center justify-between gap-3 rounded-lg px-2.5 py-2 transition hover:bg-white/[0.03]; }
+    .tgl .sw { @apply relative h-[18px] w-8 shrink-0 rounded-full bg-white/10 transition; }
+    .tgl .sw::after { content: ""; @apply absolute left-0.5 top-0.5 h-3.5 w-3.5 rounded-full bg-white/70 transition; }
+    .tgl.on .sw { @apply bg-accent; }
+    .tgl.on .sw::after { @apply translate-x-[14px] bg-white; }
+
+    .chip { @apply inline-flex h-6 cursor-pointer items-center rounded-md border border-line bg-white/[0.03] px-2 text-[11px] text-muted transition hover:border-line-2 hover:text-fg; }
+    .chip.on { @apply border-accent/50 bg-accent/12 text-accent; }
+    .badge { @apply inline-flex h-5 items-center rounded px-1.5 text-[10px] font-semibold uppercase tracking-wide; }
+
+    .kv { @apply flex items-center justify-between gap-3 py-[5px] text-[12px]; }
+    .kv > span:first-child { @apply text-faint; }
+    .kv > span:last-child { @apply truncate text-right font-mono text-fg; }
+
+    .row-item { @apply flex items-center gap-2 rounded-lg px-2.5 py-1.5 transition hover:bg-white/[0.04]; }
+    .code { @apply rounded-lg border border-line bg-black/40 p-3 font-mono text-[11.5px] leading-relaxed text-muted; white-space: pre; overflow-x: auto; }
+
+    input[type=range] { @apply h-1 w-full cursor-pointer appearance-none rounded-full bg-white/10; }
+    input[type=range]::-webkit-slider-thumb { @apply h-3.5 w-3.5 appearance-none rounded-full border-2 border-accent bg-bg; }
+
+    .hint { @apply flex items-center gap-1.5 rounded-lg border border-white/10 bg-black/65 px-2 py-1 text-[11px] text-white/80 backdrop-blur; }
+    .toast { @apply flex max-w-[480px] items-center gap-2.5 rounded-xl border border-white/10 bg-[#13161b]/95 px-3.5 py-2.5 text-[12.5px] text-fg shadow-2xl; animation: tin .18s ease-out; }
+    @keyframes tin { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+
+    .pal-item { @apply flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-[13px] text-muted; }
+    .pal-item.sel { @apply bg-white/[0.07] text-fg; }
+    .bar { @apply h-1.5 overflow-hidden rounded-full bg-white/[0.07]; }
+    .bar > i { @apply block h-full rounded-full bg-accent; }
+}
