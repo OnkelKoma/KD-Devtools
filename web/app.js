@@ -1390,7 +1390,7 @@ const MOCK = {
       'placer.sets': [{ name: 'Mechanic workshop', count: 12 }],
       'zones.saved': [{ name: 'weed_field', shape: 'poly' }],
       'server.info': { players: 12, maxPlayers: 64, hostname: 'Koma DS · Dev', gameBuild: '3258', onesync: 'on', uptime: 15320, resources: 142 },
-      'server.resources': [{ name: 'es_extended', state: 'started', version: '1.12.4', author: 'ESX-Framework' }, { name: 'kd_devtools', state: 'started', version: '1.0.0', author: 'Koma Development' }, { name: 'kd_police', state: 'started', version: '2.0.0', author: 'Koma Development' }, { name: 'ox_lib', state: 'started', version: '3.30.0', author: 'Overextended' }, { name: 'old_garage', state: 'stopped', version: '', author: '' }],
+      'server.resources': [{ name: 'es_extended', state: 'started', version: '1.12.4', author: 'ESX-Framework' }, { name: 'kd_devtools', state: 'started', version: '1.0.0', author: 'Koma Development' }, { name: 'kd_polititablet', state: 'started', version: '2.0.0', author: 'Koma Development' }, { name: 'ox_lib', state: 'started', version: '3.30.0', author: 'Overextended' }, { name: 'old_garage', state: 'stopped', version: '', author: '' }],
       'lua.run': { ok: true, out: 'vector3(195.17, -933.77, 29.7)\n1885233650', ms: 1 },
     }
     if (fn in map) return ok(map[fn])
@@ -1411,7 +1411,7 @@ if (!IN_GAME) {
     H.visible(true); H.focus(true)
     if (S.tab === 'inspector') {
       S.insp.active = true
-      S.insp.sel = { handle: 182530, type: 'Vehicle', model: -1622444098, modelU: 2672523198, modelHex: '0x9F4B77BE', name: 'police3', coords: { x: 432.11, y: -1015.4, z: 28.7 }, heading: 91.2, rot: { x: 0.4, y: -0.1, z: 91.2 }, size: { x: 2.1, y: 5.0, z: 1.6 }, health: 1000, maxHealth: 1000, frozen: false, mission: true, visible: true, collision: true, alpha: 255, lod: 500, dist: 6.2, networked: true, netId: 1042, owner: 3, ownerName: 'OnkelKoma', interior: 0, attached: false, plate: 'LSPD 042', label: 'Police Cruiser', class: 18, engine: 1000, body: 987, script: 'kd_police' }
+      S.insp.sel = { handle: 182530, type: 'Vehicle', model: -1622444098, modelU: 2672523198, modelHex: '0x9F4B77BE', name: 'police3', coords: { x: 432.11, y: -1015.4, z: 28.7 }, heading: 91.2, rot: { x: 0.4, y: -0.1, z: 91.2 }, size: { x: 2.1, y: 5.0, z: 1.6 }, health: 1000, maxHealth: 1000, frozen: false, mission: true, visible: true, collision: true, alpha: 255, lod: 500, dist: 6.2, networked: true, netId: 1042, owner: 3, ownerName: 'OnkelKoma', interior: 0, attached: false, plate: 'LSPD 042', label: 'Police Cruiser', class: 18, engine: 1000, body: 987, script: 'kd_polititablet' }
       S.insp.live = { hover: S.insp.sel, hit: { pos: { x: 431.9, y: -1014.2, z: 29.4 }, normal: { x: 0, y: 0.1, z: 0.99 }, material: -1595148316, dist: 6.4 } }
       render()
     }

@@ -5,7 +5,8 @@ lua54 'yes'
 name 'kd_devtools'
 author 'Koma Development · komadev.dk'
 description 'KD-DevTools: freecam, entity inspector, prop placer, zone builder, animation and prop-attach tester, handling editor, Lua console and more.'
-version '1.0.0'
+version '1.0.1'
+distribution 'free' -- free (MIT, GitHub) | paid (Tebex) | koma-club (Koma Club only, never on GitHub)
 repository 'https://github.com/OnkelKoma/KD-DevTools'
 
 shared_script 'config.lua'
@@ -23,10 +24,13 @@ client_scripts {
     'client/world.lua',
     'client/overlays.lua',
     'client/console.lua',
+    'client/version.lua',
 }
 
-server_script 'server/main.lua'
-
+server_scripts {
+    'server/main.lua',
+    'server/version.lua',
+}
 ui_page 'web/index.html'
 
 files {
